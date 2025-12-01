@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Photoweb - Vos photos sublimées</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,900|Roboto:400,500" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #2C3EFA;
+      --pink: #FF5A87;
+      --bg: linear-gradient(120deg, #DFEBFF 0%, #FFEFEF 100%);
+      --nav-trans: rgba(44,62,250,.9);
+      --card-bg: #fff;
+      --card-shadow: 0 8px 32px rgba(44,62,250,0.07);
+      --radius: 1.3rem;
+    }
+    body {
+      background: var(--bg);
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      color: #353535;
+    }
+    header {
+      position: relative;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(120deg, #2C3EFA 0%, #FF5A87 100%);
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 0 8px 44px rgba(44,62,250,0.06) inset;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -90px; left: 50%; transform: translateX(-50%);
+      width: 1800px; height: 170px;
+      background: radial-gradient(circle, #fff 0%, transparent 60%);
+      opacity: 0.37;
+      pointer-events: none;
+    }
+    .header-content {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+    }
+    .header-content h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 8px 40px #2C3EFA40;
+    }
+    .header-content p {
+      font-size: 1.35rem;
+      margin: 1rem 0 2.2rem 0;
+    }
+    .cta-big {
+      background: var(--pink);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      border-radius: 999px;
+      padding: .9rem 2.7rem;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      box-shadow: 0 5px 32px #FF5A8740;
+      cursor: pointer;
+      transition: background .18s, transform .18s;
+    }
+    .cta-big:hover {
+      background: var(--blue);
+      transform: scale(1.06) translateY(-4px);
+    }
+    nav {
+      background: var(--nav-trans);
+      backdrop-filter: blur(2px);
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      padding: 1.1rem 0;
+      font-weight: 500;
+      font-size: 1.08rem;
+      letter-spacing: .02em;
+      position: sticky;
+      top: 0; z-index: 22;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: .5rem 1.3rem;
+      border-radius: 999px;
+      transition: background .18s;
+    }
+    nav a:hover, nav a:focus {
+      background: var(--pink);
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .products-title,
+    .carousel-title,
+    .about-title {
+      text-align: center;
+      font-family: 'Montserrat',sans-serif;
+      font-size: 2.1rem;
+      color: var(--blue);
+      letter-spacing: 0.03em;
+      margin-bottom: 1.1rem;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 1.3rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform .22s, box-shadow .22s;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      transform: scale(1.055) translateY(-6px) rotate(-1deg);
+      box-shadow: 0 12px 48px #2C3EFA25;
+    }
+    .product-icon {
+      width: 84px;
+      height: 84px;
+      margin-bottom: .7rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#ffeefe 40%, #f3fcff 100%);
+      box-shadow: 0 5px 18px #2C3EFA19;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem;
+      color: var(--blue);
+    }
+    .product-card h3 {
+      font-family: 'Montserrat',sans-serif;
+      font-size: 1.34rem;
+      font-weight: 700;
+      margin-bottom: .6rem;
+      color: var(--pink);
+      letter-spacing: 0.04em;
+    }
+    .product-card p { color: #484848; font-size: 1.06rem;}
+
+    /* Carousel */
+    .carousel-title {margin-top:3rem;}
+    .carousel-container {
+      margin: 2rem auto 2rem auto;
+      max-width: 600px;
+      position: relative;
+    }
+    .carousel {
+      display: flex;
+      overflow: hidden;
+      border-radius: 1.4rem;
+      box-shadow: 0 8px 32px #2C3EFA22;
+      background: #fff;
+      min-height: 190px;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      transition: opacity .7s;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      font-size: 1.17rem;
+      color: #444;
+    }
+    .carousel-slide img {
+      width: 56px; height:56px; border-radius:50%; box-shadow:0 6px 24px #ff5a8760;
+      margin-bottom: .5rem; object-fit: cover;
+    }
+    .carousel-controls {
+      position: absolute;
+      top: 50%; left: 0;
+      width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .carousel-btn {
+      pointer-events: auto;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 1.6rem;
+      cursor: pointer; box-shadow:0 2px 8px #ff5a8744;
+      transition: background .17s;
+    }
+    .carousel-btn:hover {background: var(--blue);}
+    /* Carousel pure CSS - one trick: use radio */
+    input[type="radio"][name="carousel"] {display: none;}
+    #slide1:checked ~ .carousel .slide1,
+    #slide2:checked ~ .carousel .slide2,
+    #slide3:checked ~ .carousel .slide3 {
+      display: flex; opacity: 1;
+      position: static;
+    }
+    .carousel .carousel-slide {display: none; opacity: 0; position: absolute; left: 0; top: 0; width: 100%;}
+    /* Dot navigation */
+    .carousel-dots {
+      display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;
+    }
+    .carousel-dot {
+      width: 12px; height:12px; border-radius:50%;
+      background: #e2e2e2; border: 2px solid var(--blue);
+      cursor: pointer; transition: background .17s;
+      display: inline-block;
+    }
+    #slide1:checked ~ .carousel-dots .dot1,
+    #slide2:checked ~ .carousel-dots .dot2,
+    #slide3:checked ~ .carousel-dots .dot3 {
+      background: var(--pink);
+      border-color: var(--pink);
+    }
+
+    /* About + Footer */
+    .about {
+      text-align: center; color: #444; font-size:1.15rem;
+      margin: 3rem 0 0 0;
+      padding-bottom: .1rem;
+    }
+    .about strong { color: var(--blue);}
+    footer {
+      background: var(--blue);
+      color: #fff;
+      text-align: center;
+      padding: 2.2rem 0 .7rem 0;
+      margin-top: 3.5rem;
+      border-radius: 0 0 2rem 2rem;
+      font-size: 1.01rem;
+      letter-spacing: 0.05em;
+    }
+    @media (max-width: 720px) {
+      header {height: 250px;}
+      .header-content h1 {font-size:2.1rem;}
+      .products {grid-template-columns:1fr;}
+      .section {padding: 1rem;}
+      .carousel-container {max-width:95vw;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Photoweb</h1>
+      <p>Laissez parler vos souvenirs. Transformez vos photos en créations uniques et inoubliables.</p>
+      <a href="#produits"><button class="cta-big">Découvrir nos produits</button></a>
+    </div>
+  </header>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#produits">Produits</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#a-propos">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="section" id="produits">
+    <div class="products-title">Nos produits favoris</div>
+    <div class="products">
+      <div class="product-card">
+        <div class="product-icon">📚</div>
+        <h3>Livre Photo Premium</h3>
+        <p>Créez un livre élégant qui relie vos meilleurs moments, papier haut de gamme et personnalisation extrême.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🗓️</div>
+        <h3>Calendrier personnalisé</h3>
+        <p>Visualisez chaque mois avec vos plus beaux souvenirs, design et impression irréprochable.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🖼️</div>
+        <h3>Décoration Murale</h3>
+        <p>Cadres, toiles et posters XXL pour sublimer votre environnement avec vos photos préférées.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🎁</div>
+        <h3>Objets cadeaux personnalisés</h3>
+        <p>Des mugs, magnets, coques, puzzles et autres souvenirs uniques, parfaits pour offrir.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🖨️</div>
+        <h3>Tirages d’Art</h3>
+        <p>Des impressions photo professionnelles en différents formats, pour des souvenirs qui durent toute une vie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="portfolio">
+    <div class="carousel-title">Ils nous font confiance</div>
+    <div class="carousel-container">
+      <input type="radio" id="slide1" name="carousel" checked>
+      <input type="radio" id="slide2" name="carousel">
+      <input type="radio" id="slide3" name="carousel">
+      <div class="carousel">
+        <div class="carousel-slide slide1">
+          <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=56&q=80" alt="Client 1">
+          <p>« Qualité superbe et créa ultra rapide ! Le livre photo est magnifique, je recommande Photoweb à tous mes amis. »<br><strong>- Amélie D.</strong></p>
+        </div>
+        <div class="carousel-slide slide2">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=56&q=80" alt="Client 2">
+          <p>« Les mugs personnalisés ont épaté ma famille ! Vraiment beau rendu & service client au top. »<br><strong>- Mehdi A.</strong></p>
+        </div>
+        <div class="carousel-slide slide3">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=56&q=80" alt="Client 3">
+          <p>« Le calendrier est arrivé en 48h, impression nickel ! Un vrai boost dans ma déco. Merci Photoweb ! »<br><strong>- Sophie B.</strong></p>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <label for="slide1" class="carousel-btn" title="Précédent">&#8592;</label>
+        <label for="slide2" class="carousel-btn" title="Suivant">&#8594;</label>
+      </div>
+      <div class="carousel-dots">
+        <label for="slide1" class="carousel-dot dot1"></label>
+        <label for="slide2" class="carousel-dot dot2"></label>
+        <label for="slide3" class="carousel-dot dot3"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="a-propos">
+    <div class="about-title">Photoweb, l’expert photo en ligne</div>
+    <p>
+      <strong>Photoweb</strong> révolutionne la photo personnalisée en France depuis 2000.
+      Notre atelier s’engage pour la qualité, l’expérience et la rapidité.<br>
+      Vos souvenirs méritent le meilleur, et vous pouvez compter sur notre passion pour les sublimer !
+    </p>
+  </section>
+
+  <footer id="contact">
+    © 2025 Photoweb — Créé avec passion. | Contact : contact@photoweb.fr
+  </footer>
+</body>
+</html>
