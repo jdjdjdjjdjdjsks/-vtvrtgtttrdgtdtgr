@@ -1,356 +1,703 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Photoweb - Vos photos sublimées</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,900|Roboto:400,500" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photoweb — Boutique démo</title>
+  <meta name="description" content="Prototype complet : catalogue, panier, commentaires & checkout (demo, tout en local)" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --blue: #2C3EFA;
-      --pink: #FF5A87;
-      --bg: linear-gradient(120deg, #DFEBFF 0%, #FFEFEF 100%);
-      --nav-trans: rgba(44,62,250,.9);
-      --card-bg: #fff;
-      --card-shadow: 0 8px 32px rgba(44,62,250,0.07);
-      --radius: 1.3rem;
+    /* ===========================
+       VARIABLES & RESET
+       =========================== */
+    :root{
+      --bg: linear-gradient(180deg,#f6fbff 0%, #fff7f9 100%);
+      --primary:#0c3b6e;
+      --accent:#ff5a87;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.6);
+      --success:#2ecc71;
+      --danger:#e74c3c;
+      --radius:14px;
+      --shadow: 0 8px 28px rgba(15,40,83,0.08);
     }
-    body {
-      background: var(--bg);
-      font-family: 'Roboto', Arial, sans-serif;
-      margin: 0;
-      color: #353535;
-    }
-    header {
-      position: relative;
-      height: 380px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(120deg, #2C3EFA 0%, #FF5A87 100%);
-      color: #fff;
-      overflow: hidden;
-      box-shadow: 0 8px 44px rgba(44,62,250,0.06) inset;
-    }
-    header::after {
-      content: '';
-      position: absolute;
-      bottom: -90px; left: 50%; transform: translateX(-50%);
-      width: 1800px; height: 170px;
-      background: radial-gradient(circle, #fff 0%, transparent 60%);
-      opacity: 0.37;
-      pointer-events: none;
-    }
-    .header-content {
-      position: relative;
-      text-align: center;
-      z-index: 2;
-    }
-    .header-content h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 3.2rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-shadow: 0 8px 40px #2C3EFA40;
-    }
-    .header-content p {
-      font-size: 1.35rem;
-      margin: 1rem 0 2.2rem 0;
-    }
-    .cta-big {
-      background: var(--pink);
-      border: none;
-      color: #fff;
-      font-size: 1.2rem;
-      border-radius: 999px;
-      padding: .9rem 2.7rem;
-      letter-spacing: 0.09em;
-      font-weight: 700;
-      box-shadow: 0 5px 32px #FF5A8740;
-      cursor: pointer;
-      transition: background .18s, transform .18s;
-    }
-    .cta-big:hover {
-      background: var(--blue);
-      transform: scale(1.06) translateY(-4px);
-    }
-    nav {
-      background: var(--nav-trans);
-      backdrop-filter: blur(2px);
-      display: flex;
-      gap: 2rem;
-      justify-content: center;
-      padding: 1.1rem 0;
-      font-weight: 500;
-      font-size: 1.08rem;
-      letter-spacing: .02em;
-      position: sticky;
-      top: 0; z-index: 22;
-    }
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      padding: .5rem 1.3rem;
-      border-radius: 999px;
-      transition: background .18s;
-    }
-    nav a:hover, nav a:focus {
-      background: var(--pink);
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body,#app{height:100%}
+    body{
+      font-family:'Roboto',system-ui,Arial,sans-serif;
+      background:var(--bg);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
     }
 
-    .section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem 1rem;
+    /* ===========================
+       LAYOUT
+       =========================== */
+    header{
+      background: linear-gradient(135deg,var(--primary), #2c60a8);
+      color:#fff;
+      padding:28px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      position:sticky;
+      top:0;
+      z-index:40;
+      box-shadow: var(--shadow);
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,#fff2f7 0%, #f2fbff 100%);
+      display:flex;align-items:center;justify-content:center;color:var(--primary);
+      font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    }
+    .brand h1{font-size:20px;letter-spacing:0.02em}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500}
+    nav a:hover{background:rgba(255,255,255,0.06)}
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      background:var(--accent);color:#fff;border:none;padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer;
+      box-shadow: 0 6px 20px rgba(255,90,135,0.12);
+    }
+    .btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.14)}
+    .search{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,0.08);padding:8px;border-radius:999px}
+    .search input{background:transparent;border:0;color:#fff;outline:none;width:180px}
+
+    /* ===========================
+       MAIN GRID
+       =========================== */
+    #app{padding:28px 20px;max-width:1200px;margin:0 auto}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:22px;
+      align-items:start;
+    }
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
     }
 
-    .products-title,
-    .carousel-title,
-    .about-title {
-      text-align: center;
-      font-family: 'Montserrat',sans-serif;
-      font-size: 2.1rem;
-      color: var(--blue);
-      letter-spacing: 0.03em;
-      margin-bottom: 1.1rem;
+    /* ===========================
+       CATALOGUE / CARDS
+       =========================== */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+      overflow:hidden;
     }
+    .catalogue .filters{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+    .filters select, .filters input{
+      padding:10px 12px;border-radius:10px;border:1px solid #e6e9ee;background:#fafafa;
+      font-size:14px;
+    }
+    .products{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap:14px;
+    }
+    .product{
+      display:flex;flex-direction:column;gap:10px;
+      border-radius:12px;padding:12px;background:linear-gradient(180deg,#fff,#fbfbff);
+      transition:transform .16s, box-shadow .16s;cursor:default;
+    }
+    .product:hover{transform:translateY(-6px)}
+    .thumb{
+      height:150px;border-radius:10px;background-size:cover;background-position:center;
+      box-shadow:0 10px 24px rgba(12,59,110,0.06);
+    }
+    .p-title{font-weight:700;color:var(--primary);font-size:15px}
+    .p-desc{font-size:13px;color:var(--muted)}
+    .p-meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+    .price{font-weight:800;color:var(--accent);font-size:16px}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
-      gap: 2.2rem;
-      margin-bottom: 1rem;
-    }
-    .product-card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      box-shadow: var(--card-shadow);
-      padding: 1.3rem 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: transform .22s, box-shadow .22s;
-      position: relative;
-      overflow: hidden;
-    }
-    .product-card:hover {
-      transform: scale(1.055) translateY(-6px) rotate(-1deg);
-      box-shadow: 0 12px 48px #2C3EFA25;
-    }
-    .product-icon {
-      width: 84px;
-      height: 84px;
-      margin-bottom: .7rem;
-      border-radius: 50%;
-      background: linear-gradient(135deg,#ffeefe 40%, #f3fcff 100%);
-      box-shadow: 0 5px 18px #2C3EFA19;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.6rem;
-      color: var(--blue);
-    }
-    .product-card h3 {
-      font-family: 'Montserrat',sans-serif;
-      font-size: 1.34rem;
-      font-weight: 700;
-      margin-bottom: .6rem;
-      color: var(--pink);
-      letter-spacing: 0.04em;
-    }
-    .product-card p { color: #484848; font-size: 1.06rem;}
+    /* ===========================
+       RIGHT COLUMN: PANIER & COMMENTS
+       =========================== */
+    .sidebar .cart-list{display:flex;flex-direction:column;gap:12px;max-height:380px;overflow:auto;padding-right:4px}
+    .cart-item{display:flex;gap:10px;align-items:center}
+    .ci-thumb{width:60px;height:60px;border-radius:8px;background-size:cover;background-position:center;flex-shrink:0}
+    .ci-meta{flex:1}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:28px;height:28px;border-radius:8px;border:1px solid #e6e9ee;background:#fff;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
 
-    /* Carousel */
-    .carousel-title {margin-top:3rem;}
-    .carousel-container {
-      margin: 2rem auto 2rem auto;
-      max-width: 600px;
-      position: relative;
-    }
-    .carousel {
-      display: flex;
-      overflow: hidden;
-      border-radius: 1.4rem;
-      box-shadow: 0 8px 32px #2C3EFA22;
-      background: #fff;
-      min-height: 190px;
-    }
-    .carousel-slide {
-      min-width: 100%;
-      transition: opacity .7s;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem;
-      font-size: 1.17rem;
-      color: #444;
-    }
-    .carousel-slide img {
-      width: 56px; height:56px; border-radius:50%; box-shadow:0 6px 24px #ff5a8760;
-      margin-bottom: .5rem; object-fit: cover;
-    }
-    .carousel-controls {
-      position: absolute;
-      top: 50%; left: 0;
-      width: 100%;
-      display: flex; justify-content: space-between; align-items: center;
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-    .carousel-btn {
-      pointer-events: auto;
-      border: none;
-      background: var(--pink);
-      color: #fff;
-      border-radius: 50%;
-      width: 36px; height: 36px;
-      font-size: 1.6rem;
-      cursor: pointer; box-shadow:0 2px 8px #ff5a8744;
-      transition: background .17s;
-    }
-    .carousel-btn:hover {background: var(--blue);}
-    /* Carousel pure CSS - one trick: use radio */
-    input[type="radio"][name="carousel"] {display: none;}
-    #slide1:checked ~ .carousel .slide1,
-    #slide2:checked ~ .carousel .slide2,
-    #slide3:checked ~ .carousel .slide3 {
-      display: flex; opacity: 1;
-      position: static;
-    }
-    .carousel .carousel-slide {display: none; opacity: 0; position: absolute; left: 0; top: 0; width: 100%;}
-    /* Dot navigation */
-    .carousel-dots {
-      display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;
-    }
-    .carousel-dot {
-      width: 12px; height:12px; border-radius:50%;
-      background: #e2e2e2; border: 2px solid var(--blue);
-      cursor: pointer; transition: background .17s;
-      display: inline-block;
-    }
-    #slide1:checked ~ .carousel-dots .dot1,
-    #slide2:checked ~ .carousel-dots .dot2,
-    #slide3:checked ~ .carousel-dots .dot3 {
-      background: var(--pink);
-      border-color: var(--pink);
-    }
+    /* COMMENTS */
+    .comments{margin-top:16px}
+    .comment{border-radius:10px;padding:10px;background:#fbfbff;border:1px solid #f0f4ff}
+    .comment strong{font-size:14px}
+    .comment p{font-size:13px;color:#444;margin-top:6px}
+    .comment .meta{font-size:12px;color:var(--muted);margin-top:6px}
 
-    /* About + Footer */
-    .about {
-      text-align: center; color: #444; font-size:1.15rem;
-      margin: 3rem 0 0 0;
-      padding-bottom: .1rem;
-    }
-    .about strong { color: var(--blue);}
-    footer {
-      background: var(--blue);
-      color: #fff;
-      text-align: center;
-      padding: 2.2rem 0 .7rem 0;
-      margin-top: 3.5rem;
-      border-radius: 0 0 2rem 2rem;
-      font-size: 1.01rem;
-      letter-spacing: 0.05em;
-    }
-    @media (max-width: 720px) {
-      header {height: 250px;}
-      .header-content h1 {font-size:2.1rem;}
-      .products {grid-template-columns:1fr;}
-      .section {padding: 1rem;}
-      .carousel-container {max-width:95vw;}
-    }
+    /* ===========================
+       MODAL / CHECKOUT
+       =========================== */
+    .overlay{position:fixed;inset:0;background:rgba(3,10,25,0.45);display:none;align-items:center;justify-content:center;z-index:90}
+    .overlay.open{display:flex}
+    .modal{width:100%;max-width:720px;background:var(--card);border-radius:12px;padding:18px;box-shadow:0 18px 56px rgba(2,6,23,0.3)}
+    .checkout-row{display:flex;gap:12px}
+    .checkout-row>div{flex:1}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    .field input,.field textarea,.field select{padding:10px;border-radius:8px;border:1px solid #e6e9ee}
+    .order-summary{background:#fafafa;padding:12px;border-radius:10px;border:1px solid #f0f4ff}
+
+    /* ===========================
+       FOOTER
+       =========================== */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px;padding:20px 0}
+
+    /* SCROLLBAR small */
+    .cart-list::-webkit-scrollbar{width:8px}
+    .cart-list::-webkit-scrollbar-thumb{background:rgba(12,59,110,0.09);border-radius:8px}
   </style>
 </head>
 <body>
   <header>
-    <div class="header-content">
-      <h1>Photoweb</h1>
-      <p>Laissez parler vos souvenirs. Transformez vos photos en créations uniques et inoubliables.</p>
-      <a href="#produits"><button class="cta-big">Découvrir nos produits</button></a>
+    <div class="brand" aria-label="Photoweb">
+      <div class="logo" aria-hidden="true">PW</div>
+      <div>
+        <h1>Photoweb — Boutique démo</h1>
+        <div style="font-size:13px;color:rgba(255,255,255,0.9)">Prototype local : panier, commentaires & checkout</div>
+      </div>
+    </div>
+
+    <nav aria-label="Navigation principale">
+      <a href="#produits">Produits</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="actions" role="region" aria-label="actions">
+      <div class="search" title="Recherche">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="search" placeholder="Rechercher (ex: livre, calendrier)" aria-label="Rechercher un produit">
+      </div>
+      <button class="btn secondary" id="btn-comments-toggle" title="Voir les commentaires">Commentaires</button>
+      <button class="btn" id="btn-cart" aria-haspopup="dialog" title="Ouvrir le panier">
+        🛒 <span id="cart-count" style="margin-left:8px">0</span>
+      </button>
     </div>
   </header>
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#produits">Produits</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#a-propos">À propos</a>
-    <a href="#contact">Contact</a>
-  </nav>
 
-  <section class="section" id="produits">
-    <div class="products-title">Nos produits favoris</div>
-    <div class="products">
-      <div class="product-card">
-        <div class="product-icon">📚</div>
-        <h3>Livre Photo Premium</h3>
-        <p>Créez un livre élégant qui relie vos meilleurs moments, papier haut de gamme et personnalisation extrême.</p>
+  <main id="app" role="main">
+    <div class="grid">
+      <!-- MAIN: catalogue -->
+      <section class="card catalogue" aria-labelledby="produits">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <h2 id="produits" style="font-family:'Montserrat',sans-serif">Produits</h2>
+          <div class="filters">
+            <select id="sort" title="Trier">
+              <option value="featured">Trier : recommandés</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="alpha">A → Z</option>
+            </select>
+            <select id="category" title="Catégorie">
+              <option value="all">Toutes catégories</option>
+              <option value="livre">Livres</option>
+              <option value="calendrier">Calendriers</option>
+              <option value="tirage">Tirages</option>
+              <option value="deco">Décoration</option>
+              <option value="cadeau">Cadeaux</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="products-list" class="products" aria-live="polite"></div>
+      </section>
+
+      <!-- RIGHT: panier + commentaires -->
+      <aside class="sidebar">
+        <div class="card">
+          <h3 style="font-family:'Montserrat',sans-serif">Panier</h3>
+          <div id="empty-cart" class="small" style="margin-top:8px">Votre panier est vide — ajoutez des articles.</div>
+          <div class="cart-list" id="cart-list" aria-live="polite" style="margin-top:12px"></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+            <div class="small">Sous-total</div>
+            <div id="cart-subtot" style="font-weight:800;color:var(--accent)">€0.00</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn" id="btn-checkout">Valider la commande</button>
+            <button class="btn secondary" id="btn-clear">Vider</button>
+          </div>
+        </div>
+
+        <div class="card comments" id="comments-card" style="margin-top:14px">
+          <h3 style="font-family:'Montserrat',sans-serif">Commentaires</h3>
+          <form id="comment-form" style="margin-top:10px">
+            <div class="field">
+              <label for="c-name" class="small">Nom</label>
+              <input id="c-name" required placeholder="Votre prénom (ex: Amélie)">
+            </div>
+            <div class="field">
+              <label for="c-product" class="small">Produit</label>
+              <select id="c-product"></select>
+            </div>
+            <div class="field">
+              <label for="c-msg" class="small">Message</label>
+              <textarea id="c-msg" rows="3" placeholder="Votre avis..." required></textarea>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" type="submit">Publier</button>
+              <div class="small" style="color:var(--muted)">Les commentaires sont stockés localement (demo)</div>
+            </div>
+          </form>
+
+          <div id="comments-list" style="margin-top:12px;display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:18px" id="a-propos">
+      <h3 style="font-family:'Montserrat',sans-serif">À propos de cette démo</h3>
+      <p class="small" style="margin-top:8px">
+        Ceci est un prototype frontal (HTML/CSS/JS) qui simule un site complet :
+        un catalogue, panier avec persistance (localStorage), formulaire de checkout, gestion simple de commentaires par produit et une zone d'administration minimale côté client.
+        Il n'y a PAS de serveur — toutes les données sont stockées dans votre navigateur (localStorage).
+      </p>
+    </section>
+
+    <footer>
+      Prototype Photoweb — Demo local • Données en local uniquement • Ne pas utiliser en production
+    </footer>
+  </main>
+
+  <!-- MODAL CHECKOUT -->
+  <div class="overlay" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="font-family:'Montserrat',sans-serif">Finaliser la commande</h3>
+        <button id="modal-close" class="btn secondary">Fermer</button>
       </div>
-      <div class="product-card">
-        <div class="product-icon">🗓️</div>
-        <h3>Calendrier personnalisé</h3>
-        <p>Visualisez chaque mois avec vos plus beaux souvenirs, design et impression irréprochable.</p>
-      </div>
-      <div class="product-card">
-        <div class="product-icon">🖼️</div>
-        <h3>Décoration Murale</h3>
-        <p>Cadres, toiles et posters XXL pour sublimer votre environnement avec vos photos préférées.</p>
-      </div>
-      <div class="product-card">
-        <div class="product-icon">🎁</div>
-        <h3>Objets cadeaux personnalisés</h3>
-        <p>Des mugs, magnets, coques, puzzles et autres souvenirs uniques, parfaits pour offrir.</p>
-      </div>
-      <div class="product-card">
-        <div class="product-icon">🖨️</div>
-        <h3>Tirages d’Art</h3>
-        <p>Des impressions photo professionnelles en différents formats, pour des souvenirs qui durent toute une vie.</p>
+
+      <div class="checkout-row">
+        <div>
+          <div class="field">
+            <label>Nom complet</label>
+            <input id="o-name" placeholder="Prénom Nom" required>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="o-email" type="email" placeholder="adresse@mail.com" required>
+          </div>
+          <div class="field">
+            <label>Adresse de livraison</label>
+            <input id="o-address" placeholder="Adresse, CP, Ville" required>
+          </div>
+          <div class="field">
+            <label>Méthode de paiement</label>
+            <select id="o-pay">
+              <option value="card">Carte bancaire (simulée)</option>
+              <option value="paypal">PayPal (simulé)</option>
+            </select>
+          </div>
+
+          <div style="margin-top:8px">
+            <button class="btn" id="place-order">Passer la commande</button>
+          </div>
+        </div>
+
+        <div style="min-width:220px">
+          <div style="font-weight:700;margin-bottom:8px">Résumé de la commande</div>
+          <div id="order-items" class="order-summary"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:10px">
+            <div class="small">Total</div>
+            <div id="order-total" style="font-weight:800;color:var(--accent)">€0.00</div>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="section" id="portfolio">
-    <div class="carousel-title">Ils nous font confiance</div>
-    <div class="carousel-container">
-      <input type="radio" id="slide1" name="carousel" checked>
-      <input type="radio" id="slide2" name="carousel">
-      <input type="radio" id="slide3" name="carousel">
-      <div class="carousel">
-        <div class="carousel-slide slide1">
-          <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=56&q=80" alt="Client 1">
-          <p>« Qualité superbe et créa ultra rapide ! Le livre photo est magnifique, je recommande Photoweb à tous mes amis. »<br><strong>- Amélie D.</strong></p>
-        </div>
-        <div class="carousel-slide slide2">
-          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=56&q=80" alt="Client 2">
-          <p>« Les mugs personnalisés ont épaté ma famille ! Vraiment beau rendu & service client au top. »<br><strong>- Mehdi A.</strong></p>
-        </div>
-        <div class="carousel-slide slide3">
-          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=56&q=80" alt="Client 3">
-          <p>« Le calendrier est arrivé en 48h, impression nickel ! Un vrai boost dans ma déco. Merci Photoweb ! »<br><strong>- Sophie B.</strong></p>
-        </div>
-      </div>
-      <div class="carousel-controls">
-        <label for="slide1" class="carousel-btn" title="Précédent">&#8592;</label>
-        <label for="slide2" class="carousel-btn" title="Suivant">&#8594;</label>
-      </div>
-      <div class="carousel-dots">
-        <label for="slide1" class="carousel-dot dot1"></label>
-        <label for="slide2" class="carousel-dot dot2"></label>
-        <label for="slide3" class="carousel-dot dot3"></label>
-      </div>
-    </div>
-  </section>
+  <script>
+    /* ============================================================
+       Données initiales (catalogue). Dans une vraie appli ce serait côté serveur.
+       ============================================================ */
+    const PRODUCTS = [
+      { id: 'livre-1', title: 'Livre Photo Premium 24p', category: 'livre', price: 29.90, img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60', desc: 'Format 21x21, couverture rigide, papier mat premium.' },
+      { id: 'cal-1', title: 'Calendrier 12 mois', category: 'calendrier', price: 14.50, img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60', desc: 'Calendrier mural personnalisé, impression HD.' },
+      { id: 'tir-1', title: 'Tirage Photo 10x15', category: 'tirage', price: 0.65, img: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=60', desc: 'Papier photo RC brillant, coupe nette.' },
+      { id: 'deco-1', title: 'Toile Photo 60x40', category: 'deco', price: 59.00, img: 'https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?auto=format&fit=crop&w=800&q=60', desc: 'Toile montée sur châssis, rendu pro.' },
+      { id: 'cadeau-1', title: 'Mug personnalisé', category: 'cadeau', price: 9.90, img: 'https://images.unsplash.com/photo-1511453675187-2d66e39bdfb9?auto=format&fit=crop&w=800&q=60', desc: 'Mug céramique 330ml, impression durable.' },
+      { id: 'livre-2', title: 'Livre Photo Premium 48p', category: 'livre', price: 49.50, img: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=60', desc: 'Plus de pages pour raconter vos histoires.' }
+    ];
 
-  <section class="section about" id="a-propos">
-    <div class="about-title">Photoweb, l’expert photo en ligne</div>
-    <p>
-      <strong>Photoweb</strong> révolutionne la photo personnalisée en France depuis 2000.
-      Notre atelier s’engage pour la qualité, l’expérience et la rapidité.<br>
-      Vos souvenirs méritent le meilleur, et vous pouvez compter sur notre passion pour les sublimer !
-    </p>
-  </section>
+    /* localStorage keys */
+    const LS_CART = 'pw_cart_demo_v1';
+    const LS_COMMS = 'pw_comments_demo_v1';
+    const LS_ORDERS = 'pw_orders_demo_v1';
 
-  <footer id="contact">
-    © 2025 Photoweb — Créé avec passion. | Contact : contact@photoweb.fr
-  </footer>
+    /* =========================
+       STATE helpers
+       ========================= */
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const format = n => '€' + n.toFixed(2);
+
+    /* Load/save cart (persist) */
+    function loadCart(){
+      try{ return JSON.parse(localStorage.getItem(LS_CART)) || {}; }
+      catch(e){ return {}; }
+    }
+    function saveCart(cart){ localStorage.setItem(LS_CART, JSON.stringify(cart)); updateCartUI(); }
+
+    /* Load/save comments */
+    function loadComments(){ try{ return JSON.parse(localStorage.getItem(LS_COMMS)) || {}; } catch(e){ return {}; } }
+    function saveComments(obj){ localStorage.setItem(LS_COMMS, JSON.stringify(obj)); }
+
+    /* Load/save orders */
+    function loadOrders(){ try{ return JSON.parse(localStorage.getItem(LS_ORDERS)) || []; } catch(e){ return []; } }
+    function saveOrders(list){ localStorage.setItem(LS_ORDERS, JSON.stringify(list)); }
+
+    /* =========================
+       RENDER PRODUCTS
+       ========================= */
+    const productsNode = $('#products-list');
+    function renderProducts({ q='', category='all', sort='featured' } = {}){
+      let list = PRODUCTS.slice();
+
+      // filter
+      if(category !== 'all') list = list.filter(p => p.category === category);
+      if(q && q.trim()){
+        const qq = q.trim().toLowerCase();
+        list = list.filter(p => (p.title + ' ' + p.desc).toLowerCase().includes(qq));
+      }
+
+      // sort
+      if(sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
+      else if(sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
+      else if(sort === 'alpha') list.sort((a,b)=>a.title.localeCompare(b.title));
+
+      // render
+      productsNode.innerHTML = '';
+      list.forEach(p => {
+        const el = document.createElement('article');
+        el.className = 'product';
+        el.innerHTML = `
+          <div class="thumb" style="background-image:url('${p.img}')" role="img" aria-label="${p.title}"></div>
+          <div class="p-title">${escapeHtml(p.title)}</div>
+          <div class="p-desc">${escapeHtml(p.desc)}</div>
+          <div class="p-meta">
+            <div><span class="price">${format(p.price)}</span></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn add" data-id="${p.id}">Ajouter</button>
+              <button class="btn secondary view" data-id="${p.id}">Voir</button>
+            </div>
+          </div>
+        `;
+        productsNode.appendChild(el);
+      });
+
+      // update product selects (for comments)
+      const sel = $('#c-product');
+      sel.innerHTML = '<option value="">--Choisir un produit--</option>';
+      PRODUCTS.forEach(p => {
+        const o = document.createElement('option'); o.value = p.id; o.textContent = p.title;
+        sel.appendChild(o);
+      });
+    }
+
+    /* =========================
+       CART UI & LOGIC
+       ========================= */
+    const cartListNode = $('#cart-list');
+    const cartCountNode = $('#cart-count');
+    const emptyCartNode = $('#empty-cart');
+    const cartSubtotNode = $('#cart-subtot');
+
+    function updateCartUI(){
+      const cart = loadCart();
+      const ids = Object.keys(cart);
+      const items = ids.map(id => {
+        const product = PRODUCTS.find(p=>p.id===id);
+        return { product, qty: cart[id] };
+      });
+
+      // show/hide empty
+      emptyCartNode.style.display = items.length ? 'none' : 'block';
+
+      // render items
+      cartListNode.innerHTML = '';
+      let subtotal = 0;
+      items.forEach(it => {
+        const item = document.createElement('div'); item.className = 'cart-item';
+        const thumb = document.createElement('div'); thumb.className = 'ci-thumb'; thumb.style.backgroundImage = `url(${it.product.img})`;
+        const meta = document.createElement('div'); meta.className = 'ci-meta';
+        meta.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between">
+                            <div style="font-weight:700">${escapeHtml(it.product.title)}</div>
+                            <div style="font-weight:800;color:var(--accent)">${format(it.product.price * it.qty)}</div>
+                          </div>
+                          <div class="small">${escapeHtml(it.product.desc)}</div>
+                          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+                            <div class="qty">
+                              <button class="qty-decr" data-id="${it.product.id}">−</button>
+                              <div style="padding:6px 10px;border-radius:8px;border:1px solid #eef2ff;background:#fff">${it.qty}</div>
+                              <button class="qty-incr" data-id="${it.product.id}">+</button>
+                            </div>
+                            <button class="btn secondary remove" data-id="${it.product.id}">Suppr</button>
+                          </div>`;
+
+        item.appendChild(thumb);
+        item.appendChild(meta);
+        cartListNode.appendChild(item);
+        subtotal += it.product.price * it.qty;
+      });
+
+      cartCountNode.textContent = ids.reduce((s,id)=>s+cart[id],0);
+      cartSubtotNode.textContent = format(subtotal);
+      // update modal (order summary)
+      renderOrderSummary();
+    }
+
+    function addToCart(id, qty = 1){
+      const cart = loadCart();
+      cart[id] = (cart[id] || 0) + qty;
+      saveCart(cart);
+    }
+    function setQty(id, qty){
+      const cart = loadCart();
+      if(qty <= 0){ delete cart[id]; } else { cart[id] = qty; }
+      saveCart(cart);
+    }
+    function clearCart(){
+      localStorage.removeItem(LS_CART); updateCartUI();
+    }
+
+    /* =========================
+       COMMENTS
+       ========================= */
+    function renderComments(){
+      const comms = loadComments(); // object: { productId: [ {name,msg,ts} ] }
+      const listNode = $('#comments-list'); listNode.innerHTML = '';
+      // Flatten comments with product title & timestamp
+      const flat = [];
+      for(const pid in comms){
+        (comms[pid]||[]).forEach(c => flat.push({ pid, ...c }));
+      }
+      // show newest first
+      flat.sort((a,b)=>b.ts - a.ts);
+      if(flat.length===0){
+        listNode.innerHTML = '<div class="small">Aucun commentaire pour le moment — soyez le premier !</div>';
+        return;
+      }
+      flat.forEach(c => {
+        const p = PRODUCTS.find(x=>x.id===c.pid);
+        const el = document.createElement('div'); el.className='comment';
+        el.innerHTML = `<strong>${escapeHtml(c.name)}</strong> <span class="small">sur <em>${p ? escapeHtml(p.title) : 'produit'}</em></span>
+                        <p>${escapeHtml(c.msg)}</p>
+                        <div class="meta">${new Date(c.ts).toLocaleString()}</div>`;
+        listNode.appendChild(el);
+      });
+    }
+
+    /* =========================
+       MODAL / CHECKOUT LOGIC
+       ========================= */
+    const modal = $('#modal');
+    const modalClose = $('#modal-close');
+    const btnCheckout = $('#btn-checkout');
+    const btnPlace = $('#place-order');
+    const orderItemsNode = $('#order-items');
+    const orderTotalNode = $('#order-total');
+
+    function renderOrderSummary(){
+      const cart = loadCart();
+      const ids = Object.keys(cart);
+      if(ids.length === 0){
+        orderItemsNode.innerHTML = '<div class="small">Panier vide</div>';
+        orderTotalNode.textContent = format(0);
+        return;
+      }
+      let html = '<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">';
+      let total = 0;
+      ids.forEach(id => {
+        const p = PRODUCTS.find(x=>x.id===id);
+        const qty = cart[id];
+        const line = p.price * qty;
+        total += line;
+        html += `<li style="display:flex;justify-content:space-between"><span class="small">${escapeHtml(p.title)} ×${qty}</span><strong style="color:var(--accent)">${format(line)}</strong></li>`;
+      });
+      html += '</ul>';
+      orderItemsNode.innerHTML = html;
+      orderTotalNode.textContent = format(total);
+    }
+
+    function openModal(){
+      renderOrderSummary();
+      modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    }
+
+    /* Place order (simulate) */
+    function placeOrder(){
+      const name = $('#o-name').value.trim();
+      const email = $('#o-email').value.trim();
+      const address = $('#o-address').value.trim();
+      if(!name || !email || !address){ alert('Veuillez remplir tous les champs de livraison.'); return; }
+
+      const cart = loadCart();
+      const ids = Object.keys(cart);
+      if(ids.length===0){ alert('Votre panier est vide.'); return; }
+
+      const order = {
+        id: 'ORD-' + Date.now(),
+        ts: Date.now(),
+        customer: { name, email, address },
+        items: ids.map(id => ({ id, qty: cart[id], product: PRODUCTS.find(p=>p.id===id) })),
+        total: ids.reduce((s,id)=> s + cart[id] * PRODUCTS.find(p=>p.id===id).price, 0)
+      };
+
+      // save order to localStorage
+      const orders = loadOrders(); orders.push(order); saveOrders(orders);
+
+      // clear cart
+      clearCart();
+
+      // confirmation
+      closeModal();
+      alert('Commande simulée enregistrée — ID: ' + order.id + '\nElle est stockée localement (demo).');
+    }
+
+    /* =========================
+       EVENTS
+       ========================= */
+    function installEvents(){
+      // add to cart from product cards (delegation)
+      productsNode.addEventListener('click', e => {
+        const btn = e.target.closest('button.add');
+        if(!btn) return;
+        const id = btn.dataset.id;
+        addToCart(id, 1);
+        // tiny feed
+        btn.textContent = 'Ajouté ✓';
+        setTimeout(()=>btn.textContent = 'Ajouter',800);
+      });
+
+      // view product (simple modal-ish: alert with details) - reuse delegation
+      productsNode.addEventListener('click', e => {
+        const v = e.target.closest('button.view');
+        if(!v) return;
+        const id = v.dataset.id;
+        const p = PRODUCTS.find(x=>x.id===id);
+        if(!p) return;
+        alert(`${p.title}\n\n${p.desc}\n\nPrix: ${format(p.price)}`);
+      });
+
+      // cart interactions (delegation)
+      cartListNode.addEventListener('click', e => {
+        const decr = e.target.closest('button.qty-decr');
+        const incr = e.target.closest('button.qty-incr');
+        const rem = e.target.closest('button.remove');
+        if(decr){ const id = decr.dataset.id; const cart = loadCart(); setQty(id, (cart[id]||1) - 1); return; }
+        if(incr){ const id = incr.dataset.id; const cart = loadCart(); setQty(id, (cart[id]||0) + 1); return; }
+        if(rem){ const id = rem.dataset.id; const cart = loadCart(); delete cart[id]; saveCart(cart); return; }
+      });
+
+      // clear cart
+      $('#btn-clear').addEventListener('click', () => {
+        if(confirm('Vider le panier ?')) clearCart();
+      });
+
+      // checkout open
+      btnCheckout.addEventListener('click', () => {
+        const cart = loadCart();
+        if(Object.keys(cart).length === 0){ alert('Votre panier est vide. Ajoutez des articles avant de valider.'); return; }
+        openModal();
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      $('#place-order').addEventListener('click', placeOrder);
+
+      // comments
+      $('#comment-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = $('#c-name').value.trim();
+        const pid = $('#c-product').value;
+        const msg = $('#c-msg').value.trim();
+        if(!name || !pid || !msg){ alert('Remplissez tous les champs du commentaire.'); return; }
+        const comms = loadComments();
+        comms[pid] = comms[pid] || [];
+        comms[pid].push({ name, msg, ts: Date.now() });
+        saveComments(comms);
+        $('#c-name').value = ''; $('#c-msg').value = '';
+        renderComments();
+      });
+
+      // search & filters
+      $('#search').addEventListener('input', (e) => {
+        const q = e.target.value;
+        const cat = $('#category').value;
+        const sort = $('#sort').value;
+        renderProducts({ q, category:cat, sort });
+      });
+      $('#category').addEventListener('change', () => renderProducts({ q:$('#search').value, category:$('#category').value, sort:$('#sort').value }));
+      $('#sort').addEventListener('change', () => renderProducts({ q:$('#search').value, category:$('#category').value, sort:$('#sort').value }));
+
+      // toggle comments card visibility
+      $('#btn-comments-toggle').addEventListener('click', () => {
+        const c = $('#comments-card');
+        c.style.display = c.style.display === 'none' ? 'block' : 'none';
+      });
+
+      // keyboard shortcut: c to open cart
+      document.addEventListener('keydown', e => {
+        if(e.key === 'c' && (e.ctrlKey || e.metaKey) ) { openModal(); }
+      });
+    }
+
+    /* =========================
+       UTILITIES
+       ========================= */
+    function escapeHtml(str){
+      if(!str) return '';
+      return String(str).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    /* =========================
+       BOOTSTRAP
+       ========================= */
+    (function init(){
+      // initial render
+      renderProducts();
+      updateCartUI();
+      renderComments();
+
+      // pre-fill comment product select and UI
+      installEvents();
+
+      // basic demo: pre-populate a comment and a saved item if none exist
+      if(!localStorage.getItem(LS_COMMS)){
+        const demo = {};
+        demo['livre-1'] = [{ name:'Amélie', msg:'Beau rendu et papier top !', ts: Date.now()-1000*60*60*24 }];
+        saveComments(demo);
+        renderComments();
+      }
+      if(!localStorage.getItem(LS_CART)){
+        // small demo item
+        saveCart({ 'livre-1': 1 });
+      }
+    })();
+  </script>
 </body>
 </html>
